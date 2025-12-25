@@ -1,4 +1,5 @@
 import { redirect } from 'react-router-dom';
+import { getAuthToken } from '../util/auth';
 
 export async function action({request, params}) {
   const method = request.method;
@@ -22,10 +23,14 @@ export async function action({request, params}) {
     url = 'http://localhost:8080/events/' + eventId;
   }
 
+  const token = getAuthToken();
+
   const response = await fetch(url, {
     method: method,
     headers: {
       'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+
     },
     body: JSON.stringify(eventData),
   });

@@ -3,6 +3,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 
 const eventRoutes = require('./routes/events');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.use(cors({
 app.options('*', cors());
 
 app.use(bodyParser.json());
+
+app.use(authRoutes);
 
 app.use('/events', eventRoutes);
 

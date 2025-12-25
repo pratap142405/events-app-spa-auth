@@ -11,6 +11,10 @@ import EventsRootLayout from "./pages/EventsRoot";
 import ErrorPage from "./pages/Error";
 import {action as manipulateEventAction} from './components/FormAction';
 import NewsletterPage, { action as newsletterAction } from './pages/NewsLetter';
+import AuthenticationPage, { action as authAction } from "./pages/Authentication";
+import { action as logoutAction } from './pages/Logout';
+import { checkAuthLoader, tokenLoader as isToken } from './util/auth';
+
 
 
 
@@ -18,6 +22,8 @@ const router = createBrowserRouter([
   {path: "/",
     element: <RootLayout />,
     errorElement: <ErrorPage />,
+    id: 'root',
+    loader: isToken,
      children: [
      {index: true, element: <HomePage />},
      {path: "events",
@@ -32,17 +38,33 @@ const router = createBrowserRouter([
        loader: eventDetailLoader, 
        children: [
         {index: true, element: <EventDetailPage />, action: deleteEventAction, },
-        {path: "edit",element: <EditEventPage />, action: manipulateEventAction, },
+        {path: "edit",
+          element: <EditEventPage />, 
+          action: manipulateEventAction,
+          loader: checkAuthLoader,
+         },
        ]
         },
           
-      {path: "new",element: <NewEventPage />, action: manipulateEventAction, },
+      {path: "new",
+        element: <NewEventPage />, 
+        action: manipulateEventAction, 
+        loader: checkAuthLoader,},
       
     ]},
+    {
+      path: 'auth',
+      element: <AuthenticationPage />,
+      action: authAction,
+    },
     {
       path: 'newsletter',
       element: <NewsletterPage />,
       action: newsletterAction,
+    },
+    {
+      path: 'logout',
+      action: logoutAction,
     },
     
   ],},
